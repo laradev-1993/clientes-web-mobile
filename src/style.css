@@ -1,1 +1,16 @@
 @import 'tailwindcss';
+
+/*---- - (Creado con Tailwind en el index.html) --- 
+
+html, body, #app{
+    height: 100%;
+}
+ Medidas estipuladas para el nav y footer h-15 y h-25.
+ El espacio que quede restante queda para el contenido (1fr)
+#app{
+    display: grid;
+    grid-template-rows: 60px 1fr 100px; 
+}
+----- (Creado con Tailwind) --- */
+
+
