@@ -13,8 +13,21 @@ export default {
     <div class="flex flex-col gap-4 mx-auto w-full max-w-3xl rounded-xl shadow-md p-4 bg-white mb-5">
         <section class="h-96 overflow-y-auto">
             <h2 class="sr-only">Lista de mensajes</h2>
+
             <!-- (la conversación) -->
-             
+             <ol class="flex flex-col gap-3 items-start">
+                <li class="bg-purple-200 text-purple-950 border border-purple-200 rounded-2xl rounded-br-sm p-3">
+                    <div class="text-sm font-bold mb-1">xxx@xx</div>
+                    <div class="">Mensaje</div>
+                    <div class="text-gray-600 text-xs mt-2">fecha</div>
+                </li>
+                <!-- <li class="bg-purple-200 text-purple-950 border border-purple-200 rounded-2xl rounded-br-sm p-3">
+                    <div class="text-sm font-bold mb-1">xxx@xx</div>
+                    <div class="">Mensaje</div>
+                    <div class="text-gray-600 text-xs mt-2">fecha</div>
+                </li> -->
+                <!-- Mensaje recibido: bg-white text-gray-800 border border-gray-200 -->
+             </ol>
         </section>
        
         <section class="bg-gray-100 border border-purple-200 rounded-xl shadow-md">
