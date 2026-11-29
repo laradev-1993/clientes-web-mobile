@@ -10,28 +10,31 @@ export default {
 <template>
     <BaseH1>Sala de chat</BaseH1>
 
-    <div class="flex flex-col gap-4 mx-auto w-full max-w-3xl">
+    <div class="flex flex-col gap-4 mx-auto w-full max-w-3xl rounded-xl shadow-md p-4 bg-white mb-5">
         <section class="h-96 overflow-y-auto">
-            <h2>Lista de mensajes</h2>
-            <!-- (el chat en sí) -->
+            <h2 class="sr-only">Lista de mensajes</h2>
+            <!-- (la conversación) -->
+             
         </section>
-        
-        <section>
-            <h2>Enviar un mensaje</h2>
+       
+        <section class="bg-gray-100 border border-purple-200 rounded-xl shadow-md">
+             <h2 class="sr-only">Enviar un mensajes</h2>
 
-            <form class="flex items-end gap-4 w-full" action="#">
+            <form class="flex flex-col gap-4 p-4" action="#">
                 <div>
-                    <label for="email">Email</label>
-                    <input type="email" id="email">
+                    <label class="block mb-1 text-sm text-gray-600" for="email">Email</label>
+                    <input type="email" id="email" class="w-full sm:w-1/2 bg-white border border-violet-300 rounded-md px-2 py-1">
                 </div>
 
-                 <div class="flex-1">
-                    <label for="body">Mensaje</label>
-                    <textarea type="body" id="body" class="w-full"> </textarea>
-                </div>
+                <div class="flex items-end gap-4 w-full">
+                    <div class="flex-1">
+                        <label for="body" class="block mb-1 text-sm text-gray-600">Mensaje</label>
+                        <textarea id="body" class="w-full bg-white border border-violet-300 rounded-md px-2 py-1"></textarea>
+                    </div>
 
-                <div>
-                    <button type="submit">Enviar</button>
+                    <div>
+                        <button type="submit" class=" bg-purple-600 shadow-lg shadow-indigo-500/50 text-white p-3 mb-2 rounded-md hover:bg-purple-700 transition-colors duration-200">Enviar</button>
+                    </div>
                 </div>
             </form>
         </section>

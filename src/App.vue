@@ -4,7 +4,7 @@
 
 
 <template>
-    <nav class="flex items-center gap-8 h-15 p-6 bg-indigo-950 text-white shadow-md">
+    <nav class="flex items-center gap-8 h-15 p-6 bg-slate-950 text-white shadow-md">
 
              <!-- Reemplazar la etiqueta <a></a> por <RouterLink> -->
 
@@ -15,9 +15,9 @@
 
         <ul class="flex gap-4">
             <li><RouterLink to="/">Home</RouterLink></li>
-            <li><RouterLink to="/chat">Chat Público</RouterLink></li>
+            <li><RouterLink to="/chat">Chat público</RouterLink></li>
             <li><RouterLink to="/ingresar">Ingresar</RouterLink></li>
-            <li><RouterLink to="/crear-cuenta">Crear Cuenta</RouterLink></li>
+            <li><RouterLink to="/crear-cuenta">Crear cuenta</RouterLink></li>
         </ul>
     </nav>
 
