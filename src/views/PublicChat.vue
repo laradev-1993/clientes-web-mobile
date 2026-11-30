@@ -1,9 +1,65 @@
 <script>
 import BaseH1 from '../components/BaseH1.vue';
+import { supabase } from '../services/supabase.js';
+
+const exampleMessages = [ 
+    {
+        id: 1,
+        email: 'maria@chat.com',
+        body: 'Hola, ¿cómo estás?',
+        created_at: new Date(),
+    },
+    {
+        id: 2,
+        email: 'elisa@chat.com',
+        body: 'Todo bien, ¿vos?',
+        created_at: new Date(),
+    },
+    {
+        id: 3,
+        email: 'maria@chat.com',
+        body: 'Muy bien',
+        created_at: new Date(),
+    },
+];
 
 export default {
     name: 'PublicChat', //opcional
     components: { BaseH1, },  //Objeto que define qué componentes son los que se va a usar en el <template>
+    
+    //En general, data nos permite definir el "state" (los valores que un determinado elemento tiene en un momento específico del tiempo) del componente. 
+    //En Vue, "state" --> valores propios del complente, que pueden variar con el tiempo.     
+    data() {
+       return{
+            messages: [],
+            
+            newMessage:{ 
+                email: '',
+                body: '',
+            }     
+       } 
+    },
+    methods: { //sirve para definir funciones para el componente
+        handleMessageSend(){
+            // console.log('1, 2, 3... probando mensaje desde el metodo');
+
+            this.messages.push({
+                id: this.messages.length,
+                email: this.newMessage.email,
+                body: this.newMessage.body,
+                created_at: new Date()
+            });
+            this.newMessage.email = '';
+            this.newMessage.body = '';
+        },
+    },   
+    async mounted(){
+        //acá se leen los mensajes de la tabla de supabase
+        const { data } = await supabase
+                    .from('public_chat_messages')
+                    .select();
+            this.messages = data;        
+    }
 }
 </script>
 
@@ -16,16 +72,16 @@ export default {
 
             <!-- (la conversación) -->
              <ol class="flex flex-col gap-3 items-start">
-                <li class="bg-purple-200 text-purple-950 border border-purple-200 rounded-2xl rounded-br-sm p-3">
-                    <div class="text-sm font-bold mb-1">xxx@xx</div>
-                    <div class="">Mensaje</div>
-                    <div class="text-gray-600 text-xs mt-2">fecha</div>
+                
+                <li 
+                    v-for="message in messages"
+                    class="bg-purple-200 text-purple-950 border border-purple-200 rounded-2xl rounded-br-sm p-3"
+                >
+                    <div class="text-sm font-bold mb-1">{{ message.email }}</div>
+                    <div class="">{{ message.body }}</div>
+                    <div class="text-gray-600 text-xs mt-2">{{ message.created_at }}</div>
                 </li>
-                <!-- <li class="bg-purple-200 text-purple-950 border border-purple-200 rounded-2xl rounded-br-sm p-3">
-                    <div class="text-sm font-bold mb-1">xxx@xx</div>
-                    <div class="">Mensaje</div>
-                    <div class="text-gray-600 text-xs mt-2">fecha</div>
-                </li> -->
+                
                 <!-- Mensaje recibido: bg-white text-gray-800 border border-gray-200 -->
              </ol>
         </section>
@@ -33,16 +89,29 @@ export default {
         <section class="bg-gray-100 border border-purple-200 rounded-xl shadow-md">
              <h2 class="sr-only">Enviar un mensajes</h2>
 
-            <form class="flex flex-col gap-4 p-4" action="#">
+            <form 
+                class="flex flex-col gap-4 p-4" 
+                action="#"
+                @submit.prevent="handleMessageSend"
+            >
                 <div>
                     <label class="block mb-1 text-sm text-gray-600" for="email">Email</label>
-                    <input type="email" id="email" class="w-full sm:w-1/2 bg-white border border-violet-300 rounded-md px-2 py-1">
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="w-full sm:w-1/2 bg-white border border-violet-300 rounded-md px-2 py-1"
+                        v-model="newMessage.email" 
+                        > 
                 </div>
 
                 <div class="flex items-end gap-4 w-full">
                     <div class="flex-1">
                         <label for="body" class="block mb-1 text-sm text-gray-600">Mensaje</label>
-                        <textarea id="body" class="w-full bg-white border border-violet-300 rounded-md px-2 py-1"></textarea>
+                        <textarea 
+                            id="body" 
+                            class="w-full bg-white border border-violet-300 rounded-md px-2 py-1"
+                            v-model="newMessage.body" 
+                        ></textarea>
                     </div>
 
                     <div>
