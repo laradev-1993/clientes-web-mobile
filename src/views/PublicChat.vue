@@ -1,6 +1,7 @@
 <script>
 import BaseH1 from '../components/BaseH1.vue';
-import { supabase } from '../services/supabase.js';
+import { getLastPublicChatMessages, sendPublicChatMessages, subscribeToNewPublicChatMessages } from '../services/public-chat.js';
+
 
 const exampleMessages = [ 
     {
@@ -41,53 +42,34 @@ export default {
     },
     methods: { //sirve para definir funciones para el componente
        async handleMessageSend(){
-            const { error } = await supabase 
-                .from('public_chat_messages')
-                .insert({
+            
+           try {
+                sendPublicChatMessages({
                     email: this.newMessage.email,
-                    body: this.newMessage.body
-                });   
-                
-            if(error){
-                console.error('Error. No se pudo enviar el nuevo mensaje del chat', error);
-                return;
-            }    
+                    body: this.newMessage.body,
+                });
+
+              this.newMessage.body = '';
+           } catch (error) {
+              // completar
+           }
           
-            this.newMessage.email = '';
-            this.newMessage.body = '';
         },
     },   
     async mounted(){
-        //acá se leen los mensajes de la tabla de supabase
-        const { data, error } = await supabase
-                    .from('public_chat_messages')
-                    .select();
-
-            if(error){
-            console.log('Error al traer los mensajes del chat', error);
-            return;
-        } 
+       try {
         
-        this.messages = data;       
+         this.messages = await getLastPublicChatMessages();  
 
+        subscribeToNewPublicChatMessages(     // <-- acá se le pasa el callback
+            newMessageData => this.messages.push(newMessageData)
+        );
 
-    // Para RECIBIR los nuevos mensajes en tiempo real        
-       const chatChannel = supabase.channel('public_chat');    
+       } catch (error) {
+         //..
+       }
+            
 
-       chatChannel.on(
-            'postgres_changes',
-            {
-                event: 'INSERT',
-                schema: 'public',
-                table: 'public_chat_messages',
-            },
-            payload => {
-                this.messages.push(payload.new);
-            }
-       );
-
-       //suscribirse al canal para recibir los mensajes
-       chatChannel.subscribe();  // --> sin el subscribe NO funciona.
     }
 }
 </script>
