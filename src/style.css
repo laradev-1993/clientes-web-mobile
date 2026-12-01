@@ -1,5 +1,15 @@
 @import 'tailwindcss';
 
+
+@theme {
+    --color-primario: #9655E8;
+    --color-secundario: #713BC0;
+    --color-lavanda: #F5F2FC;
+    --color-oscuro: #05091D;
+
+    --font-sans: "Poppins", sans-serif;
+}
+
 /*---- - (Creado con Tailwind en el index.html) --- 
 
 html, body, #app{
@@ -12,5 +22,4 @@ html, body, #app{
     grid-template-rows: 60px 1fr 100px; 
 }
 ----- (Creado con Tailwind) --- */
-
 
