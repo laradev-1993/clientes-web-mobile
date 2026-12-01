@@ -40,25 +40,54 @@ export default {
        } 
     },
     methods: { //sirve para definir funciones para el componente
-        handleMessageSend(){
-            // console.log('1, 2, 3... probando mensaje desde el metodo');
-
-            this.messages.push({
-                id: this.messages.length,
-                email: this.newMessage.email,
-                body: this.newMessage.body,
-                created_at: new Date()
-            });
+       async handleMessageSend(){
+            const { error } = await supabase 
+                .from('public_chat_messages')
+                .insert({
+                    email: this.newMessage.email,
+                    body: this.newMessage.body
+                });   
+                
+            if(error){
+                console.error('Error. No se pudo enviar el nuevo mensaje del chat', error);
+                return;
+            }    
+          
             this.newMessage.email = '';
             this.newMessage.body = '';
         },
     },   
     async mounted(){
         //acá se leen los mensajes de la tabla de supabase
-        const { data } = await supabase
+        const { data, error } = await supabase
                     .from('public_chat_messages')
                     .select();
-            this.messages = data;        
+
+            if(error){
+            console.log('Error al traer los mensajes del chat', error);
+            return;
+        } 
+        
+        this.messages = data;       
+
+
+    // Para RECIBIR los nuevos mensajes en tiempo real        
+       const chatChannel = supabase.channel('public_chat');    
+
+       chatChannel.on(
+            'postgres_changes',
+            {
+                event: 'INSERT',
+                schema: 'public',
+                table: 'public_chat_messages',
+            },
+            payload => {
+                this.messages.push(payload.new);
+            }
+       );
+
+       //suscribirse al canal para recibir los mensajes
+       chatChannel.subscribe();  // --> sin el subscribe NO funciona.
     }
 }
 </script>
