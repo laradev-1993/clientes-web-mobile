@@ -54,7 +54,7 @@ import { logout, subscribeToAuthStateChange } from './services/auth';
             <li><RouterLink to="/">Home</RouterLink></li>
            
         <template v-if="user.id !== null">
-            <li><RouterLink to="/chat">Mi perfil</RouterLink></li>
+            <li><RouterLink to="/mi-perfil">Mi perfil</RouterLink></li>
             <li><RouterLink to="/chat">Chat público</RouterLink></li>
              <li class="flex items-center gap-3">
                 <div class="flex items-center gap-2 text-sm">

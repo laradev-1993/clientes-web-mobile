@@ -2,11 +2,13 @@
 
 // 1° Importar las 2 funciones de vue router:
 import { createRouter, createWebHistory } from "vue-router";
+import { subscribeToAuthStateChange } from "../services/auth.js";
 import Home from "../views/Home.vue";
 import PublicChat from "../views/PublicChat.vue";
 import Login from "../views/Login.vue";
 import Register from "../views/Register.vue";
-import { subscribeToAuthStateChange } from "../services/auth.js";
+import MyProfile from '../views/MyProfile.vue';
+
 
 // 2° Definir la lista de ruta (un array - c/ objeto representa una ruta y sus características):
 
@@ -26,6 +28,11 @@ const routes = [
      {
         path: '/chat',
         component: PublicChat,
+        meta: { protected: true, },
+    },
+    {
+        path: '/mi-perfil',
+        component: MyProfile,
         meta: { protected: true, },
     },
 ];

@@ -1,4 +1,5 @@
 import { supabase } from "./supabase";
+import { getUserProfileById } from "./user-profile";
 
 // SE encarga de todo lo relacionado a la autenticación
 
@@ -6,6 +7,8 @@ import { supabase } from "./supabase";
 let userData = {  //subject em el observer de autenticación
     id: null,
     email: null,
+    display_name: null,
+    bio: null,
 }
  
 let observers = [];
@@ -17,10 +20,24 @@ supabase.auth.onAuthStateChange((event, session) => {
                     id: session.user.id,
                     email: session.user.email,
                 }
+
+    // Cuando el usuario está autenticado queda cargando los datos del perfil
+         getUserProfileById(userData.id)
+                    .then(profile => {
+                        userData = {
+                            ...userData, //además de los datos que ya tiene, agregar los del perfil
+                            display_name: profile.display_name,
+                            bio: profile.bio,
+                        }
+
+                        notifyAll(); // se notifdica a los observers
+                    });           
             }else{
                  userData = {  //dejar vacios los datos del usuario autenticado
                     id: null,
                     email: null,
+                    display_name: null,
+                    bio: null,
                  }
             }
        notifyAll();     
