@@ -27,6 +27,9 @@ export default {
                     email: this.user.email,
                     password: this.user.password,
                 });
+
+                // redirección
+                this.$router.push('/');
             } catch (error) {
                 //...
             }

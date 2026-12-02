@@ -6,6 +6,7 @@ import Home from "../views/Home.vue";
 import PublicChat from "../views/PublicChat.vue";
 import Login from "../views/Login.vue";
 import Register from "../views/Register.vue";
+import { subscribeToAuthStateChange } from "../services/auth.js";
 
 // 2° Definir la lista de ruta (un array - c/ objeto representa una ruta y sus características):
 
@@ -15,16 +16,17 @@ const routes = [
         component: Home,
     },
      {
-        path: '/chat',
-        component: PublicChat,
-    },
-     {
         path: '/ingresar',
         component: Login,
     },
      {
         path: '/crear-cuenta',
         component: Register,
+    },
+     {
+        path: '/chat',
+        component: PublicChat,
+        meta: { protected: true, },
     },
 ];
 
@@ -34,6 +36,19 @@ const router = createRouter({
     routes,                      // --> Pasamos la lista de las rutas
     history: createWebHistory(),   // --> Indica como Vue Router debe manejar el historial de la aplicación.
 
+});
+
+//---- Restingir el acceso a algunas rutas.
+let user = {
+    id: null,
+    email: null,
+}
+subscribeToAuthStateChange(userData => user = userData);
+
+router.beforeEach((to, from) => {       // to: ruta destino | from: ruta origen
+    if(to.meta.protected && user.id === null){
+        return '/ingresar';
+    }
 });
 
 // 4° Exportar el router para que los otros archivos lo puedan utilizar:

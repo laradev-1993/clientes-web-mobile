@@ -2,6 +2,29 @@ import { supabase } from "./supabase";
 
 // SE encarga de todo lo relacionado a la autenticación
 
+// Datos del usuario autenticado - local en el servicio
+let userData = {  //subject em el observer de autenticación
+    id: null,
+    email: null,
+}
+ 
+let observers = [];
+
+supabase.auth.onAuthStateChange((event, session) => {
+            
+            if(session !== null){
+                   userData = {
+                    id: session.user.id,
+                    email: session.user.email,
+                }
+            }else{
+                 userData = {  //dejar vacios los datos del usuario autenticado
+                    id: null,
+                    email: null,
+                 }
+            }
+       notifyAll();     
+});    
 
 /**
  *  Registra un nuevo usuario en Supabase usando correo y contraseña.
@@ -68,4 +91,36 @@ export async function logout(){
         throw new Error(error.message);
     }      
     
+}
+
+//funcionalidades para el patrón observer
+//metodos para ofrecer la suscripción y caparcidad de notificar usuarios
+
+/**
+ * Sirve para guardar el observer (registrarlo)
+ * y notificar la data actual del usuario
+ * 
+ * @param {() => {}} callback el observer a suscribir
+ */
+export function subscribeToAuthStateChange(callback){
+    observers.push(callback);
+
+    notify(callback);
+}
+
+/**
+ * Notifica a un observador enviándole una copia superficial de los datos del usuario.
+ * 
+ * @param {() => {}} callback el observer a notificar
+ */
+function notify(callback){
+    callback({...userData}) //llamar a callback y pasarle una copia de userData 
+}
+
+/**
+ * Notiifcar a todos los observers 
+ * enviándoles una copia de los datos actuales del usuario.
+ */
+function notifyAll(){
+    observers.forEach(notify);
 }

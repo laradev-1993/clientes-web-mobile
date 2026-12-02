@@ -1,7 +1,6 @@
 <script>
 
-import { supabase } from './services/supabase';
-import { logout } from './services/auth';
+import { logout, subscribeToAuthStateChange } from './services/auth';
 
 
 
@@ -18,30 +17,20 @@ import { logout } from './services/auth';
             }
         },
         methods: {
-            async submitLogout(){
-                try {
-                    await logout();
-                } catch (error) {
-                    console.error('Error al cerrar sesión:', error);
-                }
+            async submitLogout() {
+            try {
+                await logout();
+
+                // Redirección
+                this.$router.push('/ingresar');
+
+            } catch (error) {
+                console.error('Error al cerrar sesión:', error);
             }
+    }
         },
         mounted(){
-            // Datos del usuario autenticado
-            supabase.auth.onAuthStateChange((event, session) => {
-            
-            if(session !== null){
-                    this.user = {
-                    id: session.user.id,
-                    email: session.user.email,
-                }
-            }else{
-                 this.user = {  //dejar vacios los datos del usuario autenticado
-                    id: null,
-                    email: null,
-                 }
-            }
-         });     
+             subscribeToAuthStateChange(userData => this.user = userData);
            
         }
         
@@ -60,18 +49,31 @@ import { logout } from './services/auth';
 
          </RouterLink>
 
-        <ul class="flex gap-4">
+        <ul class="flex items-center gap-4 ml-auto">
 
             <li><RouterLink to="/">Home</RouterLink></li>
            
         <template v-if="user.id !== null">
             <li><RouterLink to="/chat">Mi perfil</RouterLink></li>
             <li><RouterLink to="/chat">Chat público</RouterLink></li>
-             <li>
+             <li class="flex items-center gap-3">
+                <div class="flex items-center gap-2 text-sm">
+                    <div class="bg-lavanda rounded-full p-2">
+                        <span>👤</span>
+                    </div>
+
+                    <span>{{ user.email }}</span>
+                </div>
+
                 <form action="#" @submit.prevent="submitLogout">
-                    <button class="cursor-pointer" type="submit">Cerrar sesión</button>           
+                    <button
+                        class="cursor-pointer bg-secundario hover:bg-primario px-3 py-2 rounded-md text-sm text-white transition-colors duration-200"
+                        type="submit"
+                    >
+                        Cerrar sesión
+                    </button>
                 </form>
-             </li>
+            </li>
         </template>
         <template v-else>
             <li><RouterLink to="/ingresar">Ingresar</RouterLink></li>
