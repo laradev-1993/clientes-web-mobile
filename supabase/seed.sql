@@ -42,3 +42,11 @@ INSERT INTO public_chat_messages (email, body, created_at)
 VALUES ('elisa@chat.com', 'Hola! No saben, Probé una nueva experiencia de realidad aumentada.', '2026-11-03 07:10:12+00:00'),
     ('maria@chat.com', 'Y ¿qué te pareció?', '2026-11-03 07:11:21+00:00'),
     ('elisa@chat.com', 'Me sorprendió muchísimo el nivel de interacción', '2026-11-03 08:30:12+00:00');
+
+INSERT INTO posts (user_id, body, created_at)
+SELECT id, 'Probé unas gafas de realidad mixta para diseñar por primera vez. ¡Increíble!', '2026-11-03 09:00:00+00'
+FROM user_profiles WHERE email = 'maria@chat.com';
+
+INSERT INTO posts (user_id, body, created_at)
+SELECT id, 'Alguien conoce buenas experiencias inmersivas para empezar?', '2026-11-03 10:15:00+00'
+FROM user_profiles WHERE email = 'elisa@chat.com';

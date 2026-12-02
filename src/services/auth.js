@@ -107,6 +107,9 @@ export async function login({ email, password }){
     }
 }
 
+/**
+ * Cierra la sesión activa del usuario actual utilizando el cliente de autenticación de Supabase.
+ */
 export async function logout(){
     const { error } = await supabase
         .auth

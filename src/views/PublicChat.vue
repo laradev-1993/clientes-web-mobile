@@ -3,26 +3,7 @@ import BaseH1 from '../components/BaseH1.vue';
 import { getLastPublicChatMessages, sendPublicChatMessages, subscribeToNewPublicChatMessages } from '../services/public-chat.js';
 import { subscribeToAuthStateChange } from '../services/auth.js';
 
-const exampleMessages = [ 
-    {
-        id: 1,
-        email: 'maria@chat.com',
-        body: 'Hola, ¿cómo estás?',
-        created_at: new Date(),
-    },
-    {
-        id: 2,
-        email: 'elisa@chat.com',
-        body: 'Todo bien, ¿vos?',
-        created_at: new Date(),
-    },
-    {
-        id: 3,
-        email: 'maria@chat.com',
-        body: 'Muy bien',
-        created_at: new Date(),
-    },
-];
+
 
 export default {
     name: 'PublicChat', //opcional
@@ -42,25 +23,26 @@ export default {
             },
 
             newMessage:{
-                email: '',
                 body: '',
             }
     }
     },
     methods: { //sirve para definir funciones para el componente
-       async handleMessageSend(){
-            
-           try {
-                sendPublicChatMessages({
-                    email: this.newMessage.email,
+
+/**
+ * Envía el mensaje del formulario al chat con el email del usuario autenticado.
+ */
+        async handleMessageSend(){
+            try {
+                await sendPublicChatMessages({
+                    email: this.user.email,
                     body: this.newMessage.body,
                 });
 
-              this.newMessage.body = '';
-           } catch (error) {
-             console.error('Error al crear un mesaje:', error);
-           }
-          
+                this.newMessage.body = '';
+            } catch (error) {
+                console.error('Error al crear un mesaje:', error);
+            }
         },
     },   
     async mounted(){
@@ -117,15 +99,6 @@ export default {
                 action="#"
                 @submit.prevent="handleMessageSend"
             >
-                <div>
-                    <label class="block mb-1 text-sm text-gray-600" for="email">Email</label>
-                    <input 
-                        type="email" 
-                        id="email" 
-                        class="w-full sm:w-1/2 bg-white border border-violet-300 rounded-md px-2 py-1"
-                        v-model="newMessage.email" 
-                        > 
-                </div>
 
                 <div class="flex items-end gap-4 w-full">
                     <div class="flex-1">

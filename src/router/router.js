@@ -8,6 +8,7 @@ import PublicChat from "../views/PublicChat.vue";
 import Login from "../views/Login.vue";
 import Register from "../views/Register.vue";
 import MyProfile from '../views/MyProfile.vue';
+import Posts from '../views/Posts.vue';
 
 
 // 2° Definir la lista de ruta (un array - c/ objeto representa una ruta y sus características):
@@ -33,6 +34,11 @@ const routes = [
     {
         path: '/mi-perfil',
         component: MyProfile,
+        meta: { protected: true, },
+    },
+    {
+        path: '/publicaciones',
+        component: Posts,
         meta: { protected: true, },
     },
 ];

@@ -57,11 +57,12 @@ import { logout, subscribeToAuthStateChange } from './services/auth.js';
            
         <template v-if="user.id !== null">
             <li><RouterLink to="/mi-perfil">Mi perfil</RouterLink></li>
+            <li><RouterLink to="/publicaciones">Publicaciones</RouterLink></li>
             <li><RouterLink to="/chat">Chat público</RouterLink></li>
              <li class="flex items-center gap-3">
                 <div class="flex items-center gap-2 text-sm">
                     <div class="bg-lavanda rounded-full p-2">
-                        <span>👤</span>
+                        <span aria-hidden="true">👤</span>
                     </div>
 
                     <span>{{ user.email }}</span>

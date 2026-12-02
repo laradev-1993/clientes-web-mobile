@@ -25,7 +25,7 @@ export default {
             <div class="flex flex-col gap-4 w-full sm:flex-row sm:w-auto">
                 <RouterLink
                     to="/ingresar"
-                    class="px-6 py-3 bg-blanco border border-primario rounded-xl text-center text-primario font-medium"
+                    class="px-6 py-3 bg-white border border-primario rounded-xl text-center text-primario font-medium"
                 >
                     Iniciar sesión
                 </RouterLink>
