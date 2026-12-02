@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-import { getUserProfileById } from "./user-profile";
+import { createUserProfile, getUserProfileById } from "./user-profile";
 
 // SE encarga de todo lo relacionado a la autenticación
 
@@ -24,6 +24,9 @@ supabase.auth.onAuthStateChange((event, session) => {
     // Cuando el usuario está autenticado queda cargando los datos del perfil
          getUserProfileById(userData.id)
                     .then(profile => {
+                        
+                        if(!profile) return;
+
                         userData = {
                             ...userData, //además de los datos que ya tiene, agregar los del perfil
                             display_name: profile.display_name,
@@ -62,6 +65,12 @@ export async function register({ email, password }){
         console.log("Error al crear tu cuenta ", error);
         throw new Error(error.message);
     }    
+
+//Se crea el perfil del uruario
+    await createUserProfile({
+        id: data.user.id,
+        email,
+    });
 
     //Supabase ni bien registra también autentica (si no hay que hacer alguna confirmación).
     return {

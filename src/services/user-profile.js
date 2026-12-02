@@ -16,5 +16,23 @@ export async function getUserProfileById(id){
         throw new Error(error.message);
     }  
 
-    return data [0];
+    return data?.[0];
+}
+
+/**
+ * Crea un nuevo perfil de usuario en la base de datos de Supabase.
+ * 
+ * @param {{id: string, email: string}} data recibe un objeto con el id y email (campos obligatorios)
+ */
+export async function createUserProfile(data){
+    const { error } = await supabase
+        .from('user_profiles')
+        .insert(data);
+
+      
+    if(error){
+        console.log('Error al crear el perfil del usuario', error);
+        throw new Error(error.message);
+    }  
+  
 }
