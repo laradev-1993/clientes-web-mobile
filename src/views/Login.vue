@@ -31,7 +31,7 @@ export default {
                 // redirección
                 this.$router.push('/');
             } catch (error) {
-                //...
+                 console.error('Error al iniciar sesión:', error);
             }
             this.loading = false;
         }

@@ -1,6 +1,6 @@
 <script>
 
-import { logout, subscribeToAuthStateChange } from './services/auth';
+import { logout, subscribeToAuthStateChange } from './services/auth.js';
 
 
 
@@ -10,8 +10,10 @@ import { logout, subscribeToAuthStateChange } from './services/auth';
         data() {
             return {
                 user: {       // <-- Datos del usuario que está autenticado - si es que hay
-                    id: null,
+                     id: null,
                     email: null,
+                    display_name: null,
+                    bio: null,
 
                 }
             }

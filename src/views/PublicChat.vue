@@ -1,7 +1,7 @@
 <script>
 import BaseH1 from '../components/BaseH1.vue';
 import { getLastPublicChatMessages, sendPublicChatMessages, subscribeToNewPublicChatMessages } from '../services/public-chat.js';
-
+import { subscribeToAuthStateChange } from '../services/auth.js';
 
 const exampleMessages = [ 
     {
@@ -31,14 +31,21 @@ export default {
     //En general, data nos permite definir el "state" (los valores que un determinado elemento tiene en un momento específico del tiempo) del componente. 
     //En Vue, "state" --> valores propios del complente, que pueden variar con el tiempo.     
     data() {
-       return{
+        return{
             messages: [],
-            
-            newMessage:{ 
+
+            user: {
+                id: null,
+                email: null,
+                display_name: null,
+                bio: null,
+            },
+
+            newMessage:{
                 email: '',
                 body: '',
-            }     
-       } 
+            }
+    }
     },
     methods: { //sirve para definir funciones para el componente
        async handleMessageSend(){
@@ -51,12 +58,14 @@ export default {
 
               this.newMessage.body = '';
            } catch (error) {
-              // completar
+             console.error('Error al crear un mesaje:', error);
            }
           
         },
     },   
     async mounted(){
+
+        subscribeToAuthStateChange(newUserData => this.user = newUserData);
        try {
         
          this.messages = await getLastPublicChatMessages();  
@@ -66,7 +75,7 @@ export default {
         );
 
        } catch (error) {
-         //..
+          console.error('Error al cargar los mensajes del chat:', error);
        }
             
 
@@ -86,7 +95,10 @@ export default {
                 
                 <li 
                     v-for="message in messages"
-                    class="bg-purple-200 text-purple-950 border border-purple-200 rounded-2xl rounded-br-sm p-3"
+                    class="border rounded-2xl p-3"
+                    :class="message.email === user.email
+                            ? 'self-end bg-purple-200 text-purple-950 border-purple-200 rounded-br-sm'
+                            : 'bg-lavanda text-gray-800 border-gray-200 rounded-bl-sm'"
                 >
                     <div class="text-sm font-bold mb-1">{{ message.email }}</div>
                     <div class="">{{ message.body }}</div>

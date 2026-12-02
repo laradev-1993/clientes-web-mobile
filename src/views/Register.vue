@@ -30,9 +30,9 @@ export default {
 
                  // redirección
                 this.$router.push('/');
-                
+
             } catch (error) {
-                //...
+                 console.error('Error al crear la cuenta:', error);
             }
             this.loading = false;
         }
