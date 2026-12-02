@@ -1,6 +1,51 @@
-<!-- <script>
+<script>
 
-</script> -->
+import { supabase } from './services/supabase';
+
+
+    export default{
+        name: 'App',
+
+        data() {
+            return {
+                user: {       // <-- Datos del usuario que está autenticado - si es que hay
+                    id: null,
+                    email: null,
+
+                }
+            }
+        },
+        methods: {
+            submitLogout(){
+                try {
+                    logout();
+                } catch (error) {
+                    //
+                }
+            }
+        },
+        mounted(){
+            // Datos del usuario autenticado
+            supabase.auth.onAuthStateChange((event, session) => {
+            
+            if(session !== null){
+                    this.user = {
+                    id: session.user.id,
+                    email: session.user.email,
+                }
+            }else{
+                 this.user = {  //dejar vacios los datos del usuario autenticado
+                    id: null,
+                    email: null,
+                 }
+            }
+         });     
+           
+        }
+        
+    }
+
+</script>
 
 
 <template>
@@ -14,10 +59,22 @@
          </RouterLink>
 
         <ul class="flex gap-4">
+
             <li><RouterLink to="/">Home</RouterLink></li>
+           
+        <template v-if="user.id !== null">
+            <li><RouterLink to="/chat">Mi perfil</RouterLink></li>
             <li><RouterLink to="/chat">Chat público</RouterLink></li>
+             <li>
+                <form action="#" @submit.prevent="submitLogout">
+                    <button type="submit">Cerrar sesión</button>           
+                </form>
+             </li>
+        </template>
+        <template v-else>
             <li><RouterLink to="/ingresar">Ingresar</RouterLink></li>
             <li><RouterLink to="/crear-cuenta">Crear cuenta</RouterLink></li>
+        </template>
         </ul>
     </nav>
 

@@ -37,9 +37,9 @@ export default {
 </script>
 
 <template>
-    <BaseH1>Crear cuenta</BaseH1>
+    <BaseH1>Crear una cuenta</BaseH1>
 
-    <section class="mx-auto p-8 w-full max-w-md bg-blanco rounded-2xl shadow-md">
+    <section class="mx-auto p-8 w-full max-w-md bg-white rounded-2xl shadow-md">
 
         <img class="mx-auto mb-4 h-12 w-auto" src="/chatRM_logo.png" alt="logo de chat RM">
 
