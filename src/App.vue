@@ -1,6 +1,8 @@
 <script>
 
 import { supabase } from './services/supabase';
+import { logout } from './services/auth';
+
 
 
     export default{
@@ -16,11 +18,11 @@ import { supabase } from './services/supabase';
             }
         },
         methods: {
-            submitLogout(){
+            async submitLogout(){
                 try {
-                    logout();
+                    await logout();
                 } catch (error) {
-                    //
+                    console.error('Error al cerrar sesión:', error);
                 }
             }
         },
@@ -67,7 +69,7 @@ import { supabase } from './services/supabase';
             <li><RouterLink to="/chat">Chat público</RouterLink></li>
              <li>
                 <form action="#" @submit.prevent="submitLogout">
-                    <button type="submit">Cerrar sesión</button>           
+                    <button class="cursor-pointer" type="submit">Cerrar sesión</button>           
                 </form>
              </li>
         </template>
